@@ -8,8 +8,8 @@ plugins {
     id("org.jetbrains.intellij.platform")
 }
 
-group = "slashdeck.placeholder"
-version = "0.1.0"
+group = "com.gaetanopaterno.slashdeck"
+version = "0.1.1"
 
 // The single-file CLI of the core (packages/core, `pnpm -r build`). The plugin ships it and
 // runs it with Node: it holds all the discovery, cache and state logic.

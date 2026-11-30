@@ -15,7 +15,7 @@ interface IdeNodeInterpreterProvider {
     fun localNodePath(project: Project): String?
 
     companion object {
-        val EP_NAME = ExtensionPointName.create<IdeNodeInterpreterProvider>("slashdeck.placeholder.nodeInterpreterProvider")
+        val EP_NAME = ExtensionPointName.create<IdeNodeInterpreterProvider>("com.gaetanopaterno.slashdeck.nodeInterpreterProvider")
 
         private val LOG = logger<IdeNodeInterpreterProvider>()
 

@@ -45,7 +45,7 @@ I test non avviano mai il vero Claude Code e non toccano le cartelle dell'utente
 
 1. Apri **Settings | Plugins** (in italiano: **Impostazioni | Plugin**).
 2. Fai clic sull'icona a ingranaggio e scegli **Install Plugin from Disk...** (**Installa plugin dal disco...**).
-3. Seleziona `packages/jetbrains/build/distributions/slashdeck-jetbrains-0.1.0.zip` e conferma.
+3. Seleziona `packages/jetbrains/build/distributions/slashdeck-jetbrains-0.1.1.zip` e conferma.
 4. Riavvia l'IDE se richiesto, poi apri la finestra **SlashDeck** dal bordo destro o da **View | Tool Windows | SlashDeck**.
 
 ## Impostazioni

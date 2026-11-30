@@ -45,7 +45,7 @@ SlashDeck scopre tutti i comandi disponibili nel tuo workspace, mette in evidenz
 | Editor | Pacchetto | Versione |
 | --- | --- | --- |
 | <img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" width="16"> **VS Code** (1.93 o successivo) | [⬇️ slashdeck-0.1.4.vsix](https://github.com/tanopaterno84/SlashDeck/raw/main/packages/vscode/slashdeck-0.1.4.vsix) | 0.1.4 |
-| <img src="https://cdn.simpleicons.org/webstorm/000000" width="16"> **WebStorm** (2026.1 – 2026.3) | [⬇️ slashdeck-jetbrains-0.1.0.zip](https://github.com/tanopaterno84/SlashDeck/raw/main/packages/jetbrains/releases/slashdeck-jetbrains-0.1.0.zip) | 0.1.0 |
+| <img src="https://cdn.simpleicons.org/webstorm/000000" width="16"> **WebStorm** (2026.1 – 2026.3) | [⬇️ slashdeck-jetbrains-0.1.1.zip](https://github.com/tanopaterno84/SlashDeck/raw/main/packages/jetbrains/releases/slashdeck-jetbrains-0.1.1.zip) | 0.1.1 |
 
 I pacchetti stanno nella repo: [packages/vscode/](packages/vscode/) e [packages/jetbrains/releases/](packages/jetbrains/releases/).
 

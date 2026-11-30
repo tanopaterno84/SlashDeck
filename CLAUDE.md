@@ -170,7 +170,7 @@ Aggiornamento automatico (corretto nella 0.1.1 dopo un ciclo infinito di scansio
 
 Come è stato realizzato (M5):
 
-- **Versioni**: Gradle 9.9.2, IntelliJ Platform Gradle Plugin 2.20.1, Kotlin 2.4.21, JDK 21. Compilato su WebStorm 2026.1.5.2; compatibilità dichiarata dalla build 261 alla 263 (WebStorm 2026.1–2026.3). Identificativo ed editore sono provvisori (`slashdeck.placeholder`).
+- **Versioni**: Gradle 9.9.2, IntelliJ Platform Gradle Plugin 2.20.1, Kotlin 2.4.21, JDK 21. Compilato su WebStorm 2026.1.5.2; compatibilità dichiarata dalla build 261 alla 263 (WebStorm 2026.1–2026.3). Identificativo `com.gaetanopaterno.slashdeck`, editore `GaetanoPaterno` (dalla 0.1.1; la 0.1.0 usava `slashdeck.placeholder`).
 - **Verifica di compatibilità**: il Plugin Verifier di JetBrains su WebStorm 2026.3.0.1 dice "Compatible", con 41 usi di API sperimentali, tutti dell'API del terminale.
 - **CLI inclusa**: il build copia `packages/core/dist/slashdeck.mjs` in `<plugin>/cli/` e si ferma con un messaggio chiaro se il file manca. Il plugin chiama `scan --cached`, `scan`, `pin`, `unpin`, `edit`, `reset` e legge solo JSON e codici di uscita.
 - **Ricerca di Node**, in quest'ordine: percorso nelle impostazioni (Settings | Tools | SlashDeck), interprete Node configurato nell'IDE (integrazione facoltativa, il plugin si carica anche senza i plugin JavaScript), `node` dal PATH. Serve Node 20 o successivo; se manca, la finestra mostra solo il messaggio con cosa fare.

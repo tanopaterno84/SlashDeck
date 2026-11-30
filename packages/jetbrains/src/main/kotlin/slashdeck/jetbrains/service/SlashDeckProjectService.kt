@@ -333,7 +333,7 @@ class SlashDeckProjectService(private val project: Project, private val cs: Coro
     }
 
     companion object {
-        const val PLUGIN_ID = "slashdeck.placeholder"
+        const val PLUGIN_ID = "com.gaetanopaterno.slashdeck"
         private val LOG = logger<SlashDeckProjectService>()
 
         fun getInstance(project: Project): SlashDeckProjectService = project.service()

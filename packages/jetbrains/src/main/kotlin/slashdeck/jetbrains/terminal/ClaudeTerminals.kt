@@ -32,7 +32,7 @@ interface ClaudeTerminalProvider {
     fun claudeTerminals(project: Project): List<ClaudeTerminal>
 
     companion object {
-        val EP_NAME = ExtensionPointName.create<ClaudeTerminalProvider>("slashdeck.placeholder.claudeTerminalProvider")
+        val EP_NAME = ExtensionPointName.create<ClaudeTerminalProvider>("com.gaetanopaterno.slashdeck.claudeTerminalProvider")
 
         private val LOG = logger<ClaudeTerminalProvider>()
 

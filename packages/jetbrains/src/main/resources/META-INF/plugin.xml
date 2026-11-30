@@ -1,8 +1,8 @@
 <!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>slashdeck.placeholder</id>
+    <id>com.gaetanopaterno.slashdeck</id>
     <name>SlashDeck</name>
-    <vendor>slashdeck-placeholder</vendor>
+    <vendor>GaetanoPaterno</vendor>
     <description><![CDATA[
         <p>Shows the slash commands available in Claude Code for the open project, with the project's
         and the team's own commands first: custom commands, skills and plugin commands, where they come
@@ -20,9 +20,9 @@
     <resource-bundle>messages.SlashDeckBundle</resource-bundle>
 
     <extensionPoints>
-        <extensionPoint qualifiedName="slashdeck.placeholder.claudeTerminalProvider"
+        <extensionPoint qualifiedName="com.gaetanopaterno.slashdeck.claudeTerminalProvider"
                         interface="slashdeck.jetbrains.terminal.ClaudeTerminalProvider" dynamic="true"/>
-        <extensionPoint qualifiedName="slashdeck.placeholder.nodeInterpreterProvider"
+        <extensionPoint qualifiedName="com.gaetanopaterno.slashdeck.nodeInterpreterProvider"
                         interface="slashdeck.jetbrains.node.IdeNodeInterpreterProvider" dynamic="true"/>
     </extensionPoints>
 
