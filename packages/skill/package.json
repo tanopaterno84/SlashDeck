@@ -2,6 +2,7 @@
   "name": "@slashdeck/skill",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "SlashDeck help skill for Claude Code: SKILL.md plus the core CLI in one file.",
   "type": "module",
   "scripts": {

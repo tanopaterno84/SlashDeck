@@ -2,6 +2,7 @@
   "name": "@slashdeck/core",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "SlashDeck core: discovers Claude Code slash commands and builds the catalog.",
   "type": "module",
   "bin": {

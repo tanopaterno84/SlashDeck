@@ -45,4 +45,4 @@ Per installare il `.vsix`: in VS Code, vista Estensioni → menu `...` → **Ins
 code --install-extension packages/vscode/slashdeck-0.1.4.vsix
 ```
 
-Il publisher è `GaetanoPaterno`. Il progetto non ha ancora una licenza né un repository pubblico: lo script di packaging lo segnala a `vsce` con `--skip-license` e `--allow-missing-repository`. Vanno decisi prima di pubblicare l'estensione.
+Il publisher è `GaetanoPaterno`. La licenza è MIT (file `LICENSE`, copia di quello nella radice della repo). Il manifesto non indica ancora il repository: lo script di packaging lo segnala a `vsce` con `--allow-missing-repository`.

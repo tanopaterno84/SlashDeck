@@ -8,6 +8,7 @@
   <img alt="WebStorm 2026.1-2026.3" src="https://img.shields.io/badge/WebStorm-2026.1%E2%80%932026.3-000000?style=for-the-badge&logo=webstorm&logoColor=white">
   <img alt="Node 20+" src="https://img.shields.io/badge/Node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white">
   <img alt="Privacy: tutto in locale" src="https://img.shields.io/badge/privacy-100%25%20locale-2EA043?style=for-the-badge">
+  <a href="LICENSE"><img alt="Licenza MIT" src="https://img.shields.io/badge/licenza-MIT-yellow?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -117,4 +118,8 @@ cd packages/jetbrains && ./gradlew test buildPlugin verifyPlugin
 
 ## Stato del progetto
 
-Nome e editore sono provvisori. L'estensione VS Code e il plugin WebStorm sono stati provati con test automatici e con il Claude Code reale, ma l'interfaccia non è ancora stata collaudata a lungo in un IDE vero: segnala i problemi nelle [Issues](../../issues).
+Il nome è provvisorio. L'estensione VS Code e il plugin WebStorm sono stati provati con test automatici e con il Claude Code reale, ma l'interfaccia non è ancora stata collaudata a lungo in un IDE vero: segnala i problemi nelle [Issues](../../issues).
+
+## Licenza
+
+[MIT](LICENSE) © 2026 Gaetano Paternò
