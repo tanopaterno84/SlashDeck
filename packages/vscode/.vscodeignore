@@ -2,6 +2,7 @@
 **
 !dist/extension.cjs
 !media/slashdeck.svg
+!media/icon.png
 !l10n/bundle.l10n.it.json
 !package.nls.json
 !package.nls.it.json

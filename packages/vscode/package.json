@@ -2,9 +2,10 @@
   "name": "slashdeck",
   "displayName": "SlashDeck",
   "description": "%extension.description%",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "publisher": "GaetanoPaterno",
+  "icon": "media/icon.png",
   "type": "module",
   "engines": {
     "vscode": "^1.93.0"

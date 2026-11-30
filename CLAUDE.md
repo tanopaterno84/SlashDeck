@@ -403,7 +403,7 @@ node packages/core/dist/slashdeck.mjs scan --markdown            # catalogo legg
 pnpm --filter @slashdeck/skill install:project                   # copia la skill in .claude/skills/slashdeck/ (dopo il build)
 pnpm --filter slashdeck run package                              # crea packages/vscode/slashdeck-<versione>.vsix
 pnpm --filter slashdeck test:integration                         # avvia una copia isolata di VS Code con l'estensione (apre una finestra)
-code --install-extension packages/vscode/slashdeck-0.1.3.vsix    # installa l'estensione nel proprio VS Code
+code --install-extension packages/vscode/slashdeck-0.1.4.vsix    # installa l'estensione nel proprio VS Code
 
 # Plugin JetBrains: serve JAVA_HOME che punti a un JDK 21, e prima `pnpm -r build`
 cd packages/jetbrains && ./gradlew test buildPlugin verifyPlugin  # produce build/distributions/slashdeck-jetbrains-<versione>.zip
@@ -417,7 +417,7 @@ In WebStorm il plugin si installa da Settings | Plugins | icona dell'ingranaggio
 - **M1 – Core discovery** (fatta): chiamata `initialize`, scansione dei file, unione, categorie, `slashdeck scan --json`, test con fixture.
 - **M2 – Skill di aiuto** (costruita e provata in questa repo): `scan --markdown`, CLI in un singolo file, `SKILL.md`. La prova con i colleghi resta da fare, ma non blocca più le tappe successive.
 - **M3 – Stato e override di team** (fatta): cache per workspace, stato utente, override di team, vista risolta, comandi `scan --cached`, `get`, `pin`, `edit`, `reset`, `cache clear`.
-- **M4 – Estensione VS Code** (costruita, versione 0.1.3; 173 test unitari, 11 controlli in un VS Code reale con una CLI finta, più una prova dell'aggiornamento automatico con il Claude Code reale): ricerca, TreeView, tooltip, Copia ed Esegui (solo con terminale `claude` rilevato), preferiti, badge "nuovo", watcher, casella di ricerca sopra l'albero (dalla 0.1.2). La 0.1.0 aveva un ciclo infinito di scansioni ed è stata ritirata. Resta da provare a mano l'interfaccia.
+- **M4 – Estensione VS Code** (costruita, versione 0.1.4; 173 test unitari, 11 controlli in un VS Code reale con una CLI finta, più una prova dell'aggiornamento automatico con il Claude Code reale): ricerca, TreeView, tooltip, Copia ed Esegui (solo con terminale `claude` rilevato), preferiti, badge "nuovo", watcher, casella di ricerca sopra l'albero (dalla 0.1.2). La 0.1.0 aveva un ciclo infinito di scansioni ed è stata ritirata. Resta da provare a mano l'interfaccia.
 - **M5 – Plugin JetBrains** per WebStorm, sopra la CLI del core (costruito: 52 test, verificatore di compatibilità superato). Resta da installare e provare in un WebStorm vero: non è mai stato visto in esecuzione.
 
 Lavorare una milestone alla volta. Prima di iniziarne una, proporre un piano breve; alla fine, aggiornare questo file se architettura o comandi sono cambiati.

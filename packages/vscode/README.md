@@ -36,13 +36,13 @@ pnpm install
 pnpm -r build                                 # core, skill ed estensione
 pnpm --filter slashdeck test                  # test unitari
 pnpm --filter slashdeck test:integration      # apre un VS Code di prova (scaricato in .vscode-test/)
-pnpm --filter slashdeck run package           # crea packages/vscode/slashdeck-0.1.3.vsix
+pnpm --filter slashdeck run package           # crea packages/vscode/slashdeck-0.1.4.vsix
 ```
 
 Per installare il `.vsix`: in VS Code, vista Estensioni → menu `...` → **Install from VSIX...**, oppure
 
 ```bash
-code --install-extension packages/vscode/slashdeck-0.1.3.vsix
+code --install-extension packages/vscode/slashdeck-0.1.4.vsix
 ```
 
 Il publisher è `GaetanoPaterno`. Il progetto non ha ancora una licenza né un repository pubblico: lo script di packaging lo segnala a `vsce` con `--skip-license` e `--allow-missing-repository`. Vanno decisi prima di pubblicare l'estensione.
