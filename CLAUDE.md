@@ -136,7 +136,7 @@ Come ottiene il catalogo (verificato su 2.1.318 con una prova reale):
 
 Come è stata realizzata (M4):
 
-- **Pacchetto**: nome `slashdeck`, editore provvisorio `slashdeck-placeholder`, VS Code 1.93 o successivo. Un solo file CommonJS (`dist/extension.cjs`) che include il core; nessuna logica di scoperta, cache o stato propria.
+- **Pacchetto**: nome `slashdeck`, editore `GaetanoPaterno` (identificativo `GaetanoPaterno.slashdeck`), VS Code 1.93 o successivo. Un solo file CommonJS (`dist/extension.cjs`) che include il core; nessuna logica di scoperta, cache o stato propria.
 - **Casella di ricerca sopra l'albero**: una TreeView non può contenere un campo di testo, quindi la casella è una piccola vista webview (`slashdeck.searchBox`) prima dell'albero nello stesso contenitore. Mentre si scrive filtra l'albero con la stessa ricerca di `SlashDeck: Cerca comando` (lascia solo i comandi che corrispondono, in gruppi aperti); Invio seleziona il primo risultato, Esc svuota. La pagina invia solo il testo: il filtro lo fa l'albero. Il comando `SlashDeck: Cerca comando` resta nella Command Palette, senza icona nella barra della vista.
 - **Clic su un comando**: apre l'elenco delle azioni con "Copia" per prima. Non copia direttamente, per non sovrascrivere gli appunti senza avviso. La ricerca porta allo stesso elenco.
 - **Dopo "Copia"**: se non c'è un terminale `claude` e l'estensione ufficiale di Claude Code ha registrato `claude-vscode.focus`, il cursore passa nel suo campo di input e all'utente resta solo da incollare. Si disattiva con `slashdeck.focusClaudeCodeAfterCopy`.
@@ -403,7 +403,7 @@ node packages/core/dist/slashdeck.mjs scan --markdown            # catalogo legg
 pnpm --filter @slashdeck/skill install:project                   # copia la skill in .claude/skills/slashdeck/ (dopo il build)
 pnpm --filter slashdeck run package                              # crea packages/vscode/slashdeck-<versione>.vsix
 pnpm --filter slashdeck test:integration                         # avvia una copia isolata di VS Code con l'estensione (apre una finestra)
-code --install-extension packages/vscode/slashdeck-0.1.2.vsix    # installa l'estensione nel proprio VS Code
+code --install-extension packages/vscode/slashdeck-0.1.3.vsix    # installa l'estensione nel proprio VS Code
 
 # Plugin JetBrains: serve JAVA_HOME che punti a un JDK 21, e prima `pnpm -r build`
 cd packages/jetbrains && ./gradlew test buildPlugin verifyPlugin  # produce build/distributions/slashdeck-jetbrains-<versione>.zip
@@ -417,7 +417,7 @@ In WebStorm il plugin si installa da Settings | Plugins | icona dell'ingranaggio
 - **M1 – Core discovery** (fatta): chiamata `initialize`, scansione dei file, unione, categorie, `slashdeck scan --json`, test con fixture.
 - **M2 – Skill di aiuto** (costruita e provata in questa repo): `scan --markdown`, CLI in un singolo file, `SKILL.md`. La prova con i colleghi resta da fare, ma non blocca più le tappe successive.
 - **M3 – Stato e override di team** (fatta): cache per workspace, stato utente, override di team, vista risolta, comandi `scan --cached`, `get`, `pin`, `edit`, `reset`, `cache clear`.
-- **M4 – Estensione VS Code** (costruita, versione 0.1.2; 173 test unitari, 11 controlli in un VS Code reale con una CLI finta, più una prova dell'aggiornamento automatico con il Claude Code reale): ricerca, TreeView, tooltip, Copia ed Esegui (solo con terminale `claude` rilevato), preferiti, badge "nuovo", watcher, casella di ricerca sopra l'albero (dalla 0.1.2). La 0.1.0 aveva un ciclo infinito di scansioni ed è stata ritirata. Resta da provare a mano l'interfaccia.
+- **M4 – Estensione VS Code** (costruita, versione 0.1.3; 173 test unitari, 11 controlli in un VS Code reale con una CLI finta, più una prova dell'aggiornamento automatico con il Claude Code reale): ricerca, TreeView, tooltip, Copia ed Esegui (solo con terminale `claude` rilevato), preferiti, badge "nuovo", watcher, casella di ricerca sopra l'albero (dalla 0.1.2). La 0.1.0 aveva un ciclo infinito di scansioni ed è stata ritirata. Resta da provare a mano l'interfaccia.
 - **M5 – Plugin JetBrains** per WebStorm, sopra la CLI del core (costruito: 52 test, verificatore di compatibilità superato). Resta da installare e provare in un WebStorm vero: non è mai stato visto in esecuzione.
 
 Lavorare una milestone alla volta. Prima di iniziarne una, proporre un piano breve; alla fine, aggiornare questo file se architettura o comandi sono cambiati.
@@ -454,7 +454,7 @@ Da riprendere solo se c'è una richiesta concreta. Le note qui sotto conservano 
 - L'estensione ufficiale di Claude Code per VS Code espone API o comandi per inviare un prompt al suo pannello? Verificato sulla 2.1.332: **no**. Tra i comandi che contribuisce non ce n'è uno per inviare testo; c'è però `claude-vscode.focus`, che porta il cursore nel campo di input. SlashDeck può quindi copiare il comando e spostare il cursore lì, lasciando all'utente l'incolla. È un identificativo non documentato: va usato solo se risulta registrato.
 - "Esegui" invia il testo e poi un ritorno a capo separato al terminale. Con una CLI finta funziona; con il vero Claude Code non è stato provato.
 - Dell'estensione VS Code non sono mai stati visti in una finestra reale: tooltip, ricerca, finestre di modifica, interfaccia in italiano, modalità con più cartelle, focus sul pannello di Claude Code dopo "Copia".
-- Prima di pubblicare l'estensione vanno decisi editore, licenza e indirizzo della repository: oggi l'editore è provvisorio e il pacchetto si crea ignorando gli avvisi su licenza e repository.
+- Prima di pubblicare l'estensione vanno decisi licenza e indirizzo della repository (l'editore è `GaetanoPaterno`): oggi il pacchetto si crea ignorando gli avvisi su licenza e repository.
 - `activate()` dell'estensione restituisce una piccola API usata solo dalla prova in VS Code; è visibile anche ad altre estensioni e si potrebbe nascondere.
 - Il plugin JetBrains usa API sperimentali del terminale per "Esegui": possono cambiare in una versione futura dell'IDE. Se cambiano, "Esegui" sparisce e resta "Copia". Il flusso non è mai stato provato con un terminale vero.
 - Per WebStorm 2026.2 e 2026.3 la documentazione indica Java 25 come requisito di compilazione: il plugin è compilato su 2026.1 con JDK 21 e solo verificato sulla 2026.3.

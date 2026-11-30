@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vscode = require('vscode');
 
-const EXTENSION_ID = 'slashdeck-placeholder.slashdeck';
+const EXTENSION_ID = 'GaetanoPaterno.slashdeck';
 const root = process.env.SLASHDECK_IT_ROOT;
 const workspace = path.join(root, 'workspace');
 const bin = path.join(root, 'bin');
