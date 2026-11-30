@@ -2,7 +2,7 @@
   "name": "slashdeck",
   "displayName": "SlashDeck",
   "description": "%extension.description%",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "publisher": "slashdeck-placeholder",
   "type": "module",
@@ -46,10 +46,19 @@
     "views": {
       "slashdeck": [
         {
+          "type": "webview",
+          "id": "slashdeck.searchBox",
+          "name": "%view.search%",
+          "icon": "media/slashdeck.svg",
+          "contextualTitle": "SlashDeck",
+          "initialSize": 1
+        },
+        {
           "id": "slashdeck.commands",
           "name": "%view.commands%",
           "icon": "media/slashdeck.svg",
-          "contextualTitle": "SlashDeck"
+          "contextualTitle": "SlashDeck",
+          "initialSize": 12
         }
       ]
     },
@@ -189,11 +198,6 @@
         }
       ],
       "view/title": [
-        {
-          "command": "slashdeck.search",
-          "when": "view == slashdeck.commands",
-          "group": "navigation@1"
-        },
         {
           "command": "slashdeck.refresh",
           "when": "view == slashdeck.commands",

@@ -11,6 +11,7 @@ import {
 } from '@slashdeck/core';
 import { BUILTIN_CATEGORY_IDS, categoryLabel } from './labels.js';
 import type { Translate } from './l10n.js';
+import { queryTokens, rankCommands } from './search.js';
 
 /** Characters of the description shown next to the name (VS Code cuts it to the width). */
 export const ITEM_DESCRIPTION_CHARS = 120;
@@ -106,20 +107,38 @@ function commandNode(entry: ResolvedEntry, idPrefix: string, t: Translate): Comm
   };
 }
 
-export function buildTree(view: ResolvedView, t: Translate): GroupNode[] {
-  const entries = Object.values(view.commands).sort(compareNames);
+/** Whether the text of the search box filters the tree (stop words alone still do). */
+export function isFiltering(query: string): boolean {
+  return queryTokens(query).length > 0;
+}
+
+/**
+ * Groups of the view. With a query (the search box above the tree) only the matching
+ * commands are kept, with the same matching as "Search Command" (search.ts), groups without
+ * matches are left out and every group is open. Filtered nodes get IDs of their own, so that
+ * VS Code opens them instead of restoring the collapsed state of the full tree.
+ */
+export function buildTree(view: ResolvedView, t: Translate, query = ''): GroupNode[] {
+  const filtering = isFiltering(query);
+  const matching = filtering
+    ? new Set(rankCommands(view, query, t).map((r) => r.entry.name))
+    : null;
+  const entries = Object.values(view.commands)
+    .filter((e) => matching === null || matching.has(e.name))
+    .sort(compareNames);
+  const idPrefix = filtering ? 'search:' : '';
   const groups: GroupNode[] = [];
 
   const pinned = entries.filter((e) => e.pinned);
   if (pinned.length > 0) {
     groups.push({
       type: 'group',
-      id: FAVOURITES_ID,
+      id: `${idPrefix}${FAVOURITES_ID}`,
       categoryId: null,
       label: t('Favourites'),
       description: String(pinned.length),
       expanded: true,
-      children: pinned.map((e) => commandNode(e, 'favourite:', t)),
+      children: pinned.map((e) => commandNode(e, `${idPrefix}favourite:`, t)),
     });
   }
 
@@ -134,13 +153,13 @@ export function buildTree(view: ResolvedView, t: Translate): GroupNode[] {
     const builtin = BUILTIN_CATEGORY_IDS.has(id);
     groups.push({
       type: 'group',
-      id: `group:${id}`,
+      id: `${idPrefix}group:${id}`,
       categoryId: id,
       label: categoryLabel(id, t),
       description: builtin ? t('built-in · {0}', members.length) : String(members.length),
       // The project's and the team's commands are what the view is for: open by default.
-      expanded: !builtin,
-      children: members.map((e) => commandNode(e, 'command:', t)),
+      expanded: filtering || !builtin,
+      children: members.map((e) => commandNode(e, `${idPrefix}command:`, t)),
     });
   }
   return groups;

@@ -162,3 +162,27 @@ describe('countNew', () => {
     ).toBe(2);
   });
 });
+
+describe('buildTree with the text of the search box', () => {
+  it('keeps only the matching commands, in open groups with IDs of their own', () => {
+    const groups = buildTree(sample, en, 'deploy');
+    expect(groups.map((g) => g.label)).toEqual(['Project']);
+    expect(groups[0]).toMatchObject({ id: 'search:group:project', expanded: true });
+    expect(groups[0]!.children.map((c) => [c.label, c.id])).toEqual([
+      ['/deploy-check', 'search:command:/deploy-check'],
+    ]);
+  });
+
+  it('opens the built-in groups too when they match', () => {
+    const groups = buildTree(sample, en, 'free context');
+    expect(groups.map((g) => [g.label, g.expanded])).toEqual([['Context', true]]);
+  });
+
+  it('shows nothing when nothing matches', () => {
+    expect(buildTree(sample, en, 'zzzz')).toEqual([]);
+  });
+
+  it('ignores a query of spaces', () => {
+    expect(buildTree(sample, en, '   ')).toEqual(buildTree(sample, en));
+  });
+});

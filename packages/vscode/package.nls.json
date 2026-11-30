@@ -2,6 +2,7 @@
   "extension.description": "Find the Claude Code slash commands of your project, your team's plugins and Claude Code itself: search them by what you want to do, see what they are for, copy or run them.",
   "capabilities.untrustedWorkspaces": "In Restricted Mode SlashDeck does not start Claude Code: it lists only the command, skill and plugin files, without the built-in commands.",
   "view.commands": "Commands",
+  "view.search": "Search",
   "welcome.loading": "Looking for the slash commands of Claude Code...",
   "welcome.empty": "No slash commands found.\n[Refresh List](command:slashdeck.refresh)",
   "welcome.error": "The slash commands could not be listed.\n[Refresh List](command:slashdeck.refresh)\n[Show Log](command:slashdeck.showLog)",

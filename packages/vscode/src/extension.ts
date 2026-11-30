@@ -23,6 +23,7 @@ import {
   type CommandArg,
 } from './actions.js';
 import { Controller, VIEW_ID } from './controller.js';
+import { SEARCH_VIEW_ID, SearchBoxProvider } from './search-box.js';
 import { openSearch } from './search-ui.js';
 import { trackClaudeTerminals } from './terminal-wiring.js';
 import { countNew, type TreeNode } from './tree.js';
@@ -76,7 +77,11 @@ export function activate(context: vscode.ExtensionContext): SlashDeckTestApi {
     const status = controller.status(t);
     viewState = status.state;
     void vscode.commands.executeCommand('setContext', 'slashdeck.viewState', status.state);
-    treeView.message = status.message;
+    treeView.message =
+      status.message ??
+      (provider.filtering && provider.roots.length === 0 && controller.view
+        ? t('No command matches "{0}".', provider.currentQuery.trim())
+        : undefined);
     treeView.description = controller.target.label || undefined;
     const fresh = countNew(controller.view);
     treeView.badge =
@@ -84,6 +89,16 @@ export function activate(context: vscode.ExtensionContext): SlashDeckTestApi {
         ? { value: fresh, tooltip: fresh === 1 ? t('1 new command') : t('{0} new commands', fresh) }
         : undefined;
   };
+  const searchBox = new SearchBoxProvider({
+    onQuery: (value) => {
+      if (provider.setQuery(value)) render();
+    },
+    // Enter in the box: select the first result, so that the arrows and Enter continue there.
+    onAccept: () => {
+      const first = provider.firstCommand();
+      if (first) void treeView.reveal(first, { select: true, focus: true });
+    },
+  });
   const rewatch = () =>
     watchers.watch(watchSpecs(controller.target, controller.claudeDir(), configDir));
 
@@ -105,6 +120,8 @@ export function activate(context: vscode.ExtensionContext): SlashDeckTestApi {
     controller,
     provider,
     treeView,
+    searchBox,
+    vscode.window.registerWebviewViewProvider(SEARCH_VIEW_ID, searchBox),
     watchers,
     ...terminalDisposables,
     controller.onDidChange(render),

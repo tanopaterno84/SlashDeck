@@ -72,5 +72,7 @@
   "Claude Code was not found: set \"slashdeck.claudePath\".": "Claude Code non è stato trovato: imposta \"slashdeck.claudePath\".",
   "No folder open: personal, plugin and built-in commands only.": "Nessuna cartella aperta: solo comandi personali, dei plugin e integrati.",
   "The last refresh failed: showing the saved list.": "L'ultimo aggiornamento non è riuscito: è mostrato l'elenco salvato.",
-  "Automatic refresh is paused because changes kept coming: use Refresh List to update.": "L'aggiornamento automatico è sospeso perché le modifiche continuavano ad arrivare: usa Aggiorna elenco per aggiornare."
+  "Automatic refresh is paused because changes kept coming: use Refresh List to update.": "L'aggiornamento automatico è sospeso perché le modifiche continuavano ad arrivare: usa Aggiorna elenco per aggiornare.",
+  "Search: a name, or what you want to do": "Cerca: un nome, o cosa vuoi fare",
+  "No command matches \"{0}\".": "Nessun comando corrisponde a \"{0}\"."
 }

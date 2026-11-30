@@ -2,6 +2,7 @@
   "extension.description": "Trova i comandi slash di Claude Code del tuo progetto, dei plugin del team e di Claude Code stesso: cercali in base a cosa vuoi fare, scopri a cosa servono, copiali o eseguili.",
   "capabilities.untrustedWorkspaces": "In modalità con restrizioni SlashDeck non avvia Claude Code: elenca solo i file di comandi, skill e plugin, senza i comandi integrati.",
   "view.commands": "Comandi",
+  "view.search": "Cerca",
   "welcome.loading": "Ricerca dei comandi slash di Claude Code...",
   "welcome.empty": "Nessun comando slash trovato.\n[Aggiorna elenco](command:slashdeck.refresh)",
   "welcome.error": "Non è stato possibile elencare i comandi slash.\n[Aggiorna elenco](command:slashdeck.refresh)\n[Mostra log](command:slashdeck.showLog)",
